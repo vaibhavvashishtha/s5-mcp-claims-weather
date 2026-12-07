@@ -1,5 +1,5 @@
 // kavach-weather: a two-tool MCP server for the Session 5 demo.
-// A claims handler asks Claude "was there really a storm in Velachery on 4 Dec 2023?"
+// A claims handler asks Claude "was there really a storm in Chennai on 4 Dec 2023?"
 // and Claude answers from data, not from memory.
 //
 // Transport is stdio: Claude Code starts this process and talks JSON-RPC over
