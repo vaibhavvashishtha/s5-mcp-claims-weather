@@ -1,0 +1,27 @@
+{
+  "name": "kavach-weather-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Session 5 demo: a small MCP server that lets Claude Code check the weather on a claim's date and place (Open-Meteo, no API key)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "smoke": "tsx scripts/smoke.ts",
+    "typecheck": "tsc --noEmit",
+    "inspect": "npx @modelcontextprotocol/inspector npx tsx src/server.ts",
+    "mock": "tsx scripts/mock-open-meteo.ts",
+    "smoke:offline": "OPEN_METEO_GEO_URL=http://localhost:8787/v1/search OPEN_METEO_ARCHIVE_URL=http://localhost:8787/v1/archive tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3"
+  }
+}
