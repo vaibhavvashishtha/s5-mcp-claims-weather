@@ -41,7 +41,7 @@ server.registerTool(
       "Look up a town, city or locality and get its coordinates. Use this before get_weather_on_date. " +
       "Returns up to `count` matches; if several match, pick the one whose state fits the claim or ask the user.",
     inputSchema: {
-      name: z.string().trim().min(2).max(80).describe("Place name, e.g. 'Velachery' or 'Pune'"),
+      name: z.string().trim().min(2).max(80).describe("Place name, e.g. 'Chennai' or 'Pune'"),
       countryCode: z
         .string()
         .regex(/^[A-Za-z]{2}$/, "Two-letter ISO country code")
