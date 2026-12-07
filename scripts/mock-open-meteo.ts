@@ -12,10 +12,10 @@ createServer((req, res) => {
   };
   if (url.pathname === "/v1/search") {
     const name = (url.searchParams.get("name") ?? "").toLowerCase();
-    if (!"velachery".startsWith(name.slice(0, 3))) return send(200, { generationtime_ms: 0.1 });
+    if (!"chennai".startsWith(name.slice(0, 3))) return send(200, { generationtime_ms: 0.1 });
     return send(200, {
-      results: [{ id: 1, name: "Velachery", latitude: 12.97, longitude: 80.22, country: "India",
-        country_code: "IN", admin1: "Tamil Nadu", admin2: "Chennai", timezone: "Asia/Kolkata" }],
+      results: [{ id: 1, name: "Chennai", latitude: 13.09, longitude: 80.28, country: "India",
+        country_code: "IN", admin1: "Tamil Nadu", admin2: "Chennai district", timezone: "Asia/Kolkata" }],
     });
   }
   if (url.pathname === "/v1/archive") {
