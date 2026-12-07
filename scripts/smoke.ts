@@ -16,15 +16,19 @@ const text = (r: any) => r.content?.map((c: any) => c.text).join("\n");
 const { tools } = await client.listTools();
 console.log("TOOLS:", tools.map((t) => t.name).join(", "));
 
-const place = await client.callTool({ name: "find_place", arguments: { name: "Velachery", count: 1 } });
-console.log("\nfind_place Velachery →", text(place));
+const place = await client.callTool({ name: "find_place", arguments: { name: "Chennai", count: 1 } });
+console.log("\nfind_place Chennai →", text(place));
 if (place.isError) {
   console.error("\n✗ find_place failed. Check your network, or use the offline fallback (see troubleshooting).");
   process.exit(1);
 }
 const m = JSON.parse(text(place)).matches?.[0];
+if (!m) {
+  console.error("\n✗ find_place returned no match, so the weather call cannot run.");
+  process.exit(1);
+}
 
-if (m) {
+{
   const wx = await client.callTool({
     name: "get_weather_on_date",
     arguments: { latitude: m.latitude, longitude: m.longitude, date: "2023-12-04" },
