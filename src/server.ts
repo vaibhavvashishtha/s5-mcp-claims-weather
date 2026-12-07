@@ -81,5 +81,39 @@ server.registerTool(
   ({ latitude, longitude, date, timezone }) => guarded(() => weatherOnDate(latitude, longitude, date, timezone)),
 );
 
+// ---- Exercise solution: a pure tool, no network --------------------------
+// IMD (India Meteorological Department) 24-hour rainfall categories, in mm.
+const IMD_BANDS: Array<[number, string]> = [
+  [204.5, "Extremely heavy rain"],
+  [115.6, "Very heavy rain"],
+  [64.5, "Heavy rain"],
+  [15.6, "Moderate rain"],
+  [2.5, "Light rain"],
+  [0.1, "Very light rain"],
+];
+
+server.registerTool(
+  "rainfall_category",
+  {
+    title: "Rainfall category (IMD)",
+    description:
+      "Classify a 24-hour rainfall total in mm using IMD categories. Use it on precipitation_mm from " +
+      "get_weather_on_date before saying whether a flood claim is plausible. Heavy rain starts at 64.5 mm.",
+    inputSchema: {
+      rainfall_mm: z.number().min(0).max(2000).describe("24-hour rainfall in millimetres"),
+    },
+    annotations: { readOnlyHint: true, openWorldHint: false, idempotentHint: true },
+  },
+  async ({ rainfall_mm }) => {
+    const band = IMD_BANDS.find(([min]) => rainfall_mm >= min);
+    return ok({
+      rainfall_mm,
+      category: band ? band[1] : "No rain",
+      heavy_or_worse: rainfall_mm >= 64.5,
+      scale: "IMD 24-hour rainfall categories",
+    });
+  },
+);
+
 await server.connect(new StdioServerTransport());
-console.error("[kavach-weather] ready on stdio (2 tools: find_place, get_weather_on_date)");
+console.error("[kavach-weather] ready on stdio (3 tools: find_place, get_weather_on_date, rainfall_category)");

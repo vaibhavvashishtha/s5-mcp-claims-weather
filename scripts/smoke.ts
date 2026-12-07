@@ -32,6 +32,9 @@ if (m) {
   console.log("\nget_weather_on_date 2023-12-04 →", text(wx), wx.isError ? "(isError)" : "");
 }
 
+const cat = await client.callTool({ name: "rainfall_category", arguments: { rainfall_mm: 72 } });
+console.log("\nrainfall_category 72 mm →", text(cat));
+
 const bad = await client.callTool({
   name: "get_weather_on_date",
   arguments: { latitude: 13, longitude: 80, date: "2099-01-01" },
